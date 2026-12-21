@@ -85,7 +85,7 @@ export default async function ProductsPage({ params, searchParams }: ListingPage
           </section>
         ) : (
           <div className="product-grid">
-            {page.items.map((product) => (
+            {page.items.map((product, index) => (
               <article className="product-card" key={product.slug}>
                 <Link
                   className="product-image-link"
@@ -99,6 +99,8 @@ export default async function ProductsPage({ params, searchParams }: ListingPage
                     width={product.image.width}
                     height={product.image.height}
                     sizes="(max-width: 640px) calc(100vw - 2.25rem), (max-width: 1024px) calc((100vw - 4.375rem) / 2), (max-width: 1280px) calc((100vw - 7.125rem) / 4), 292px"
+                    fetchPriority={index === 0 ? "high" : undefined}
+                    loading={index === 0 ? "eager" : "lazy"}
                   />
                 </Link>
                 <div className="product-card-body">

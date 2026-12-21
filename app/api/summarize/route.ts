@@ -1,8 +1,5 @@
 import { findProduct } from "@/lib/products";
 
-const pause = (milliseconds: number) =>
-  new Promise<void>((resolve) => setTimeout(resolve, milliseconds));
-
 export async function POST(request: Request) {
   let body: { slug?: unknown };
   try {

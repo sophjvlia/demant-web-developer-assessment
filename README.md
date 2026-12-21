@@ -20,5 +20,6 @@
 
   | Metric | Before | After | Change made |
   | --- | --- | --- | --- |
-  | LCP | `[placeholder]` | `[placeholder]` | `[placeholder]` |
-  | CLS | `[placeholder]` | `[placeholder]` | `[placeholder]` |
+  | LCP | `2.5s` | `[placeholder]` | `[placeholder]` |
+  | CLS | `0.00` | `[placeholder]` | `[placeholder]` |
+  | TBT | `730 ms` | `[placeholder]` | `[placeholder]` |

@@ -67,6 +67,7 @@ export default async function ProductDetailPage({
               width={product.image.width}
               height={product.image.height}
               sizes="(max-width: 640px) calc(100vw - 2.25rem), (max-width: 700px) 45vw, (max-width: 1024px) 47vw, 580px"
+              fetchPriority="high"
               priority
             />
           </div>
