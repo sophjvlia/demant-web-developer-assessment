@@ -1,9 +1,10 @@
-import { findProduct } from "@/lib/products";
+import { getMessages } from "@/lib/i18n";
+import { findProduct, isLocale } from "@/lib/products";
 
 export async function POST(request: Request) {
-  let body: { slug?: unknown };
+  let body: { slug?: unknown; locale?: unknown };
   try {
-    body = (await request.json()) as { slug?: unknown };
+    body = (await request.json()) as { slug?: unknown; locale?: unknown };
   } catch {
     return Response.json({ error: "Request body must be valid JSON." }, { status: 400 });
   }
@@ -11,8 +12,11 @@ export async function POST(request: Request) {
   if (typeof body.slug !== "string" || body.slug.length === 0) {
     return Response.json({ error: "A product slug is required." }, { status: 400 });
   }
+  if (typeof body.locale !== "string" || !isLocale(body.locale)) {
+    return Response.json({ error: "A supported locale is required." }, { status: 400 });
+  }
 
-  const product = findProduct(body.slug);
+  const product = findProduct(body.slug, body.locale);
   if (!product) {
     return Response.json({ error: "Product not found." }, { status: 404 });
   }
@@ -20,10 +24,12 @@ export async function POST(request: Request) {
     return Response.json({ error: "A summary could not be created for this product." }, { status: 500 });
   }
 
+  const messages = getMessages(body.locale);
+  const category = messages.categories[product.category];
   const chunks = [
-    `${product.name} is a ${product.category.replaceAll("-", " ")} pick, `,
-    `priced at MYR ${product.price}. ${product.summary} `,
-    "Consider the fit, features and your listening routine when deciding if it is right for you.",
+    `${messages.summaryIntro(product.name, category, product.price)} `,
+    `${product.summary} `,
+    messages.summaryAdvice,
   ];
   const encoder = new TextEncoder();
   let index = 0;

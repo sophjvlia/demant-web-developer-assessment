@@ -84,6 +84,7 @@ export default async function ProductDetailPage({
             <div className="detail-rule" />
             <SummarizePanel
               slug={product.slug}
+              locale={candidate}
               labels={{
                 summarize: messages.summarize,
                 cancel: messages.cancel,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Locale } from "@/lib/products";
 
 interface SummaryLabels {
   summarize: string;
@@ -14,12 +15,13 @@ interface SummaryLabels {
 
 interface SummarizePanelProps {
   slug: string;
+  locale?: Locale;
   labels: SummaryLabels;
 }
 
 type SummaryStatus = "idle" | "loading" | "done" | "error" | "cancelled";
 
-export function SummarizePanel({ slug, labels }: SummarizePanelProps) {
+export function SummarizePanel({ slug, locale = "en-MY", labels }: SummarizePanelProps) {
   const [status, setStatus] = useState<SummaryStatus>("idle");
   const [summary, setSummary] = useState("");
   const controllerRef = useRef<AbortController | null>(null);
@@ -47,7 +49,7 @@ export function SummarizePanel({ slug, labels }: SummarizePanelProps) {
       const response = await fetch("/api/summarize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug }),
+        body: JSON.stringify({ slug, locale }),
         signal: controller.signal,
       });
 

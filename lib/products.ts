@@ -119,8 +119,8 @@ export function getProducts(locale: Locale): Product[] {
   }));
 }
 
-export function findProduct(slug: string): Product | undefined {
-  return getProducts("en-MY").find((product) => product.slug === slug);
+export function findProduct(slug: string, locale: Locale): Product | undefined {
+  return getProducts(locale).find((product) => product.slug === slug);
 }
 
 export interface ProductPage {

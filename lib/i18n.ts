@@ -36,6 +36,10 @@ const messages = {
     summaryError: "We couldn't create a summary just now. Please try again.",
     cancelled: "Summary cancelled.",
     summaryLabel: "Product summary",
+    summaryIntro: (name: string, category: string, price: number) =>
+      `${name} is a ${category} pick, priced at MYR ${price}.`,
+    summaryAdvice:
+      "Consider the fit, features and your listening routine when deciding if it is right for you.",
     notFoundTitle: "We couldn't find that product",
     notFoundBody: "It may have moved or is no longer available. Browse the catalogue to discover something new.",
     browse: "Browse products",
@@ -69,6 +73,10 @@ const messages = {
     summaryError: "Ringkasan tidak dapat disediakan sekarang. Sila cuba lagi.",
     cancelled: "Ringkasan dibatalkan.",
     summaryLabel: "Ringkasan produk",
+    summaryIntro: (name: string, category: string, price: number) =>
+      `${name} ialah pilihan ${category}, berharga MYR ${price}.`,
+    summaryAdvice:
+      "Pertimbangkan kesesuaian, ciri-ciri dan rutin pendengaran anda sebelum memutuskan.",
     notFoundTitle: "Produk tidak ditemui",
     notFoundBody: "Produk ini mungkin telah dipindahkan atau tidak lagi tersedia. Lihat katalog untuk pilihan lain.",
     browse: "Lihat produk",
@@ -102,6 +110,9 @@ const messages = {
     summaryError: "暂时无法生成摘要，请重试。",
     cancelled: "摘要已取消。",
     summaryLabel: "产品摘要",
+    summaryIntro: (name: string, category: string, price: number) =>
+      `${name} 是一款 ${category}，价格为 MYR ${price}。`,
+    summaryAdvice: "请选择前，请考虑佩戴舒适度、功能以及您的日常聆听习惯。",
     notFoundTitle: "找不到该产品",
     notFoundBody: "产品可能已移动或暂时下架。浏览目录，发现其他选择。",
     browse: "浏览产品",
@@ -131,6 +142,8 @@ const messages = {
     summaryError: string;
     cancelled: string;
     summaryLabel: string;
+    summaryIntro: (name: string, category: string, price: number) => string;
+    summaryAdvice: string;
     notFoundTitle: string;
     notFoundBody: string;
     browse: string;
